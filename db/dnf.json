@@ -1,0 +1,3173 @@
+{
+ "schema_version": 1,
+ "ops": [
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.minimum",
+   "value": "1",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.maximum",
+   "value": "2",
+   "when": {
+    "dnfs": "some"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.minimum",
+   "value": "2",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.maximum",
+   "value": "4",
+   "when": {
+    "dnfs": "often"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.minimum",
+   "value": "4",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.maximum",
+   "value": "7",
+   "when": {
+    "dnfs": "many"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_0",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_1",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_2",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_3",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_4",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_5",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_6",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_7",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_8",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_9",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_10",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_11",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_12",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_13",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_14",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_15",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_16",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_17",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_18",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_19",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_20",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_21",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_22",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_23",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_24",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_25",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_26",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_27",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_28",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_29",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_30",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_31",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_32",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_33",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_34",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_35",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_36",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_37",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_38",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_39",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_40",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_41",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_42",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.minimum",
+   "value": "6",
+   "when": {
+    "dnfs": "chaos"
+   }
+  },
+  {
+   "op": "set",
+   "select": "canned_events.Per-race DNFs.Per-race DNF_43",
+   "field": "Failures.maximum",
+   "value": "10",
+   "when": {
+    "dnfs": "chaos"
+   }
+  }
+ ]
+}

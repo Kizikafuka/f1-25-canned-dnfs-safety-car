@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "id": "kizi.canned",
+  "name": "Canned DNFs + Safety Car",
+  "version": "0.3.6",
+  "author": "Kizi",
+  "description": "More AI DNFs and front wing failures, and call the safety car, a DNF or wing damage yourself with F8 (or Ctrl+F11 DNF, Ctrl+F12 safety car). Offline. Experimental.",
+  "license": "MIT",
+  "repository": "https://github.com/Kizikafuka/f1-25-canned-dnfs-safety-car",
+  "icon": "icon.png",
+  "category": "ai",
+  "kind": [
+    "native",
+    "database"
+  ],
+  "experimental_features": [
+    "overlay"
+  ],
+  "compat": {
+    "game": "f1_25",
+    "launcher": ">=1.8.19"
+  },
+  "requires": [
+    {
+      "id": "swofty.core",
+      "version": ">=0.1.0"
+    }
+  ],
+  "options": [
+    {
+      "id": "dnfs",
+      "type": "choice",
+      "label": "DNF: per race",
+      "description": "How many AI cars retire with a mechanical failure in a race. The game itself picks 0-3 on most tracks.",
+      "values": [
+        {
+          "value": "game",
+          "label": "Game (0-3)"
+        },
+        {
+          "value": "some",
+          "label": "Some (1-2)"
+        },
+        {
+          "value": "often",
+          "label": "Often (2-4)"
+        },
+        {
+          "value": "many",
+          "label": "Many (4-7)"
+        },
+        {
+          "value": "chaos",
+          "label": "Chaos (6-10)"
+        }
+      ],
+      "default": "often",
+      "binds": "db"
+    },
+    {
+      "id": "full_count",
+      "type": "toggle",
+      "label": "DNF: same count in short races",
+      "description": "The game cuts DNFs in short races. On: the number above is used for every race length.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "timing",
+      "type": "choice",
+      "label": "DNF: when they happen",
+      "description": "Which part of the race the DNFs fall in. Only when fired: none happen until you call one from Race Control.",
+      "values": [
+        {
+          "value": "game",
+          "label": "Game picks the lap"
+        },
+        {
+          "value": "start",
+          "label": "Start of the race"
+        },
+        {
+          "value": "middle",
+          "label": "Middle of the race"
+        },
+        {
+          "value": "end",
+          "label": "End of the race"
+        },
+        {
+          "value": "whole",
+          "label": "Anywhere in the race"
+        },
+        {
+          "value": "fired",
+          "label": "Only when fired"
+        }
+      ],
+      "default": "game",
+      "binds": "native"
+    },
+    {
+      "id": "spread",
+      "type": "choice",
+      "label": "DNF: laps",
+      "description": "With start / middle / end / anywhere: random laps, or spread evenly over that part of the race.",
+      "values": [
+        {
+          "value": "random",
+          "label": "Random"
+        },
+        {
+          "value": "even",
+          "label": "Evenly spaced"
+        }
+      ],
+      "default": "random",
+      "binds": "native"
+    },
+    {
+      "id": "shuffle",
+      "type": "toggle",
+      "label": "DNF: random cars",
+      "description": "The game gives the DNFs to the same cars after every restart. On: random AI cars get them instead.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "wing_failures",
+      "type": "choice",
+      "label": "Wing failure: per race",
+      "description": "AI front wings that fail on their own during a race, on random cars and random laps.",
+      "values": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "rare",
+          "label": "Rare (0-1)"
+        },
+        {
+          "value": "sometimes",
+          "label": "Sometimes (1-2)"
+        },
+        {
+          "value": "often",
+          "label": "Often (2-4)"
+        }
+      ],
+      "default": "off",
+      "binds": "native"
+    },
+    {
+      "id": "wing_damage",
+      "type": "choice",
+      "label": "Wing failure: damage",
+      "description": "How bad a wing failure is. It hits one side of the wing; broken means that side is gone.",
+      "values": [
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "heavy",
+          "label": "Heavy"
+        },
+        {
+          "value": "broken",
+          "label": "Broken"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "default": "random",
+      "binds": "native"
+    },
+    {
+      "id": "target",
+      "type": "choice",
+      "label": "Race Control: car it hits",
+      "description": "Which AI car a DNF or wing damage from the Race Control panel goes to.",
+      "values": [
+        {
+          "value": "random",
+          "label": "A random car"
+        },
+        {
+          "value": "ahead",
+          "label": "The car ahead of you"
+        },
+        {
+          "value": "behind",
+          "label": "The car behind you"
+        }
+      ],
+      "default": "random",
+      "binds": "native"
+    },
+    {
+      "id": "osd_message",
+      "type": "toggle",
+      "label": "On-screen messages",
+      "description": "Shows on-screen messages in the game's race notification.",
+      "default": true,
+      "binds": "native"
+    }
+  ],
+  "operations": {
+    "database": [
+      "db/dnf.json"
+    ],
+    "native": [
+      {
+        "dll": "native/kizi_canned.dll"
+      }
+    ]
+  }
+}
