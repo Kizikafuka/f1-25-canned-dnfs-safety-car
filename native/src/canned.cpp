@@ -25,6 +25,7 @@
 #include <string_view>
 #include <thread>
 #include <vector>
+#include <swofty/assets.hpp>
 #include "kizi_mem.hpp"
 #include "osd.hpp"
 
@@ -910,128 +911,190 @@ void safety_car(bool vsc)
     swofty::log("[canned] %s called%s", vsc ? "VSC" : "safety car", others.c_str());
 }
 
-// --- Race Control panel: one key opens a small menu of the actions above ------------------------------------------
-// F8 (keyboard) or holding the pad's View button opens / closes it; Up / Down (arrows, d-pad) choose, Enter / A runs,
-// Esc / B closes. Drawn with the overlay (the manifest turns it on). The game still sees the
-// d-pad / A while the panel is open.
-struct MenuItem {
-    const char *label;
-    void (*run)();
-};
-const MenuItem MENU[] = {
-    {"SAFETY CAR", [] { safety_car(false); }},
-    {"VIRTUAL SAFETY CAR", [] { safety_car(true); }},
-    {"DNF", [] { fire(); }},                     // label shows the target (random / ahead / behind)
-    {"FRONT WING DAMAGE", [] { wing_now(); }},   // same target
-    {"CLOSE", nullptr},
-};
-constexpr int MENU_N = sizeof MENU / sizeof MENU[0];
-std::atomic<bool> g_menu_open{false};
-std::atomic<int> g_menu_sel{0};
-bool g_menu_drawn;                       // the overlay is available
-
-void paint_menu(SwoftyPaint *p, void *)
+// --- radio menu: a page of our own, added while the game runs -------------------------------------------------------
+// Same idea as Jonno's Team Orders: no XML is replaced (so Terminal Damage's Retire entry and any other addon's radio
+// entries stay). After the game builds its radio menu (rebuild), we append one page of entries with the game's own
+// new_page / append, name its title in refresh, and answer a pick in the selection callback (ids are DJB2 of the name).
+// Addresses are RVAs of the Steam build, anchored by the selection function's bytes; a head already detoured by Swofty
+// (E9 jump) or another addon (FF 25 jump) is chained, not overwritten.
+constexpr uint32_t djb2(const char *s)
 {
-    if (!g_menu_open)
-        return;
-    float w = 0, h = 0;
-    swofty::overlay::size(p, &w, &h);
-    if (w < 100 || h < 100)
-        return;
-    float px = h / 200 > 3 ? h / 200 : 3, line = 11 * px;
-    float px2 = px * 0.6f;
-    float bw = 30 * 6 * px, bh = line * (MENU_N + 1) + 6 * px + 2 * (9 * px2);
-    float bx = w * 0.04f, by = (h - bh) / 2;
-    swofty::overlay::rect(p, bx, by, bw, bh, 0x000000d0);
-    swofty::overlay::rect_outline(p, bx, by, bw, bh, px / 2, 0xe10600ffu);
-    osd::draw_text(p, bx + 4 * px, by + 3 * px, px, 0xe10600ffu, "RACE CONTROL");
-    int sel = g_menu_sel;
-    for (int i = 0; i < MENU_N; i++) {
-        float y = by + 3 * px + line * (i + 1);
-        if (i == sel)
-            swofty::overlay::rect(p, bx + 2 * px, y - 2 * px, bw - 4 * px, line - px, 0xffffff30);
-        std::string label = MENU[i].label;
-        if (i == 2 || i == 3) {
-            std::string_view t = target.get();
-            label += t == "ahead" ? " - CAR AHEAD" : t == "behind" ? " - CAR BEHIND" : " - RANDOM CAR";
-        }
-        osd::draw_text(p, bx + 4 * px, y, px, i == sel ? 0xffffffffu : 0xb4b4b4ffu,
-                       std::string(i == sel ? "> " : "  ") + label);
+    uint32_t h = 5381;
+    for (; *s; s++)
+        h = h * 33 + (uint8_t)*s;
+    return h;
+}
+constexpr uint32_t RADIO_IDS[4] = {djb2("Kizi Safety Car"), djb2("Kizi Virtual Safety Car"), djb2("Kizi DNF"),
+                                   djb2("Kizi Front Wing Damage")};
+constexpr const char *RADIO_KEYS[4] = {"lng_kizi_sc", "lng_kizi_vsc", "lng_kizi_dnf", "lng_kizi_wing"};
+constexpr const char *RADIO_TITLE_KEY = "lng_kizi_radio_title";
+std::atomic<int> g_radio_pending{-1};
+
+using SelectedFn = uint64_t (*)(void *, uint32_t);
+using RebuildFn = uint64_t (*)(void *);
+using RefreshFn = uint64_t (*)(void *, uint32_t);
+using NewPageFn = void (*)(void *);
+using AppendFn = void (*)(void *, uint32_t, const char *);
+using MarkSelectedFn = void (*)(void *, uint32_t);
+using AcknowledgeFn = void (*)(void *);
+using SetTextFn = void (*)(void *, const char *);
+SelectedFn g_selected_orig;
+RebuildFn g_rebuild_orig;
+RefreshFn g_refresh_orig;
+NewPageFn g_new_page;
+AppendFn g_append;
+MarkSelectedFn g_mark_selected;
+AcknowledgeFn g_acknowledge;
+SetTextFn g_set_text;
+std::atomic<uintptr_t> g_radio_owner{0};
+uint32_t g_radio_stock;                  // pages the game built before ours
+
+// Hook `at` (the first `plen` >= 14 bytes are whole instructions, `prologue`): a plain detour, or chain behind an
+// existing jump.
+bool hook_at(const char *name, uintptr_t at, const uint8_t *prologue, size_t plen, void *handler, void **orig)
+{
+    uint8_t head[32];
+    if (!kizi::read(at, head, plen)) {
+        swofty::log("[canned] radio: %s: cannot read the function", name);
+        return false;
     }
-    float hy = by + 3 * px + line * (MENU_N + 1);
-    osd::draw_text(p, bx + 4 * px, hy, px2, 0x969696ffu, "UP/DOWN OR D-PAD: CHOOSE");
-    osd::draw_text(p, bx + 4 * px, hy + 9 * px2, px2, 0x969696ffu, "ENTER OR A: RUN   ESC OR B: CLOSE");
+    const uint8_t jmp[6] = {0xFF, 0x25, 0, 0, 0, 0};
+    if (head[0] == 0xE9) {                               // Swofty's wrap: jmp rel32 to a thunk that runs the old start
+        int32_t rel;
+        memcpy(&rel, head + 1, 4);
+        uintptr_t thunk = at + 5 + rel;
+        uint8_t *stub = kizi::alloc_near(at, 64);
+        if (!stub)
+            return false;
+        memcpy(stub, jmp, 6);
+        memcpy(stub + 6, &handler, 8);
+        FlushInstructionCache(GetCurrentProcess(), stub, 14);
+        *orig = reinterpret_cast<void *>(thunk);
+        int32_t nrel = static_cast<int32_t>(reinterpret_cast<uintptr_t>(stub) - (at + 5));
+        bool ok = kizi::patch_code(at + 1, &nrel, 4);
+        swofty::log("[canned] radio: %s %s (in front of an existing jump)", name, ok ? "hooked" : "FAILED");
+        return ok;
+    }
+    if (!memcmp(head, jmp, 6)) {                         // another addon's detour: jmp [rip+0] + its handler
+        uintptr_t other;
+        memcpy(&other, head + 6, sizeof other);
+        *orig = reinterpret_cast<void *>(other);
+        bool ok = kizi::patch_code(at + 6, &handler, sizeof handler);
+        swofty::log("[canned] radio: %s %s (chained behind another addon)", name, ok ? "hooked" : "FAILED");
+        return ok;
+    }
+    if (memcmp(head, prologue, plen)) {
+        swofty::log("[canned] radio: %s: function start is not the known one - not hooked", name);
+        return false;
+    }
+    auto *tramp = static_cast<uint8_t *>(VirtualAlloc(nullptr, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+    if (!tramp)
+        return false;
+    uintptr_t back = at + plen;
+    memcpy(tramp, prologue, plen);
+    memcpy(tramp + plen, jmp, 6);
+    memcpy(tramp + plen + 6, &back, 8);
+    FlushInstructionCache(GetCurrentProcess(), tramp, 64);
+    *orig = tramp;
+    uint8_t patch[32];
+    memset(patch, 0xCC, sizeof patch);
+    memcpy(patch, jmp, 6);
+    memcpy(patch + 6, &handler, 8);
+    bool ok = kizi::patch_code(at, patch, plen);
+    swofty::log("[canned] radio: %s %s", name, ok ? "hooked" : "FAILED");
+    return ok;
 }
 
-using XInputGetStateFn = DWORD(WINAPI *)(DWORD, void *);
-XInputGetStateFn g_xinput;
-
-uint16_t pad_buttons()
+uint64_t on_rebuild(void *owner)
 {
-    struct {
-        DWORD packet;
-        uint16_t buttons;
-        uint8_t lt, rt;
-        int16_t lx, ly, rx, ry;
-    } s{};
-    uint16_t b = 0;
-    for (DWORD i = 0; g_xinput && i < 4; i++)
-        if (g_xinput(i, &s) == ERROR_SUCCESS)
-            b |= s.buttons;
-    return b;
+    uint64_t r = g_rebuild_orig(owner);
+    uintptr_t o = reinterpret_cast<uintptr_t>(owner);
+    uint32_t n0 = 0, n1 = 0;
+    if (!o || !kizi::read(o + 0x230, n0) || n0 < 1 || n0 > 19) {
+        swofty::log("[canned] radio: unexpected page count %u - no page added", n0);
+        return r;
+    }
+    void *menu = reinterpret_cast<void *>(o + 0x90);
+    g_new_page(menu);
+    for (int i = 0; i < 4; i++)
+        g_append(menu, RADIO_IDS[i], RADIO_KEYS[i]);
+    if (!kizi::read(o + 0x230, n1) || n1 != n0 + 1) {
+        swofty::log("[canned] radio: page count after adding is %u (was %u) - not used", n1, n0);
+        return r;
+    }
+    g_radio_stock = n0;
+    g_radio_owner = o;
+    swofty::log("[canned] radio: page added (owner %p, %u stock pages)", owner, n0);
+    return r;
 }
 
-// Called every 50 ms from the worker.
-void menu_tick()
+uint64_t on_refresh(void *menu, uint32_t flag)
 {
-    enum : uint16_t { UP = 0x1, DOWN = 0x2, VIEW = 0x20, A = 0x1000, B = 0x2000 };
-    static uint16_t last_pad;
-    static bool last_keys[5];
-    static DWORD view_since;
-    uint16_t pad = pad_buttons();
-    auto key = [](int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; };
-    bool keys[5] = {key(VK_F8), key(VK_UP), key(VK_DOWN), key(VK_RETURN), key(VK_ESCAPE)};
-    auto pressed = [&](int k) { return keys[k] && !last_keys[k]; };
-    auto pad_pressed = [&](uint16_t m) { return (pad & m) && !(last_pad & m); };
-    bool toggle = pressed(0);
-    if (pad & VIEW) {                                // hold View for 0.6 s
-        if (!view_since)
-            view_since = GetTickCount();
-        else if (view_since != 1 && GetTickCount() - view_since > 600)
-            toggle = true, view_since = 1;          // once per hold
-    } else {
-        view_since = 0;
-    }
-    if (toggle) {
-        if (!g_menu_drawn) {
-            say("RACE CONTROL PANEL NOT AVAILABLE", "USE CTRL+F11 (DNF) OR CTRL+F12 (SAFETY CAR)");
-        } else {
-            g_menu_open = !g_menu_open;
-            g_menu_sel = 0;
-            Beep(g_menu_open ? 1100 : 700, 60);
+    uint64_t r = g_refresh_orig(menu, flag);
+    uintptr_t m = reinterpret_cast<uintptr_t>(menu), o = g_radio_owner;
+    uint32_t total = 0, cur = 0;
+    if (o && m == o + 0x90 && kizi::read(m + 0x1a0, total) && kizi::read(m + 0x1c8, cur) && total == g_radio_stock + 1 &&
+        cur == g_radio_stock)
+        g_set_text(reinterpret_cast<void *>(m + 0x120), RADIO_TITLE_KEY);
+    return r;
+}
+
+uint64_t on_selected(void *module, uint32_t command)
+{
+    for (int i = 0; i < 4; i++)
+        if (command == RADIO_IDS[i] && reinterpret_cast<uintptr_t>(module) == g_radio_owner.load()) {
+            g_mark_selected(module, command);
+            g_acknowledge(module);
+            g_radio_pending = i;
+            return 0;
         }
-    } else if (g_menu_open) {
-        int sel = g_menu_sel;
-        if (pressed(1) || pad_pressed(UP))
-            g_menu_sel = (sel + MENU_N - 1) % MENU_N;
-        if (pressed(2) || pad_pressed(DOWN))
-            g_menu_sel = (sel + 1) % MENU_N;
-        if (pressed(4) || pad_pressed(B))
-            g_menu_open = false;
-        if (pressed(3) || pad_pressed(A)) {
-            g_menu_open = false;
-            if (MENU[sel].run)
-                MENU[sel].run();
-        }
+    return g_selected_orig(module, command);
+}
+
+void hook_radio()
+{
+    uintptr_t base = kizi::image_base();
+    uint8_t anchor[29];
+    static const uint8_t anchor_ok[12] = {0x48, 0x8b, 0x03, 0x48, 0x89, 0xd9, 0xff, 0x90, 0x90, 0x00, 0x00, 0x00};
+    if (!kizi::read(base + 0x2f79e40, anchor, sizeof anchor) || memcmp(anchor + 17, anchor_ok, 12)) {
+        swofty::log("[canned] radio: this game build is not the one the radio page was written for - no radio entries");
+        return;
     }
-    memcpy(last_keys, keys, sizeof keys);
-    last_pad = pad;
+    static const uint8_t p_selected[17] = {0x56, 0x57, 0x55, 0x53, 0x48, 0x83, 0xec, 0x28, 0x89,
+                                           0xd7, 0x48, 0x89, 0xce, 0x48, 0x8b, 0x59, 0x40};
+    static const uint8_t p_rebuild[19] = {0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57,
+                                          0x55, 0x53, 0x48, 0x81, 0xec, 0x28, 0x01, 0x00, 0x00};
+    static const uint8_t p_refresh[22] = {0x41, 0x56, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xec, 0xb0, 0x00,
+                                          0x00, 0x00, 0xc5, 0xf8, 0x29, 0xb4, 0x24, 0xa0, 0x00, 0x00, 0x00};
+    g_new_page = reinterpret_cast<NewPageFn>(base + 0x2f77e00);
+    g_append = reinterpret_cast<AppendFn>(base + 0x2f76ad0);
+    g_mark_selected = reinterpret_cast<MarkSelectedFn>(base + 0x2f7eab0);
+    g_acknowledge = reinterpret_cast<AcknowledgeFn>(base + 0x2f7f3c0);
+    g_set_text = reinterpret_cast<SetTextFn>(base + 0x7b10c0);
+    bool ok = hook_at("rebuild", base + 0x2f7d5b0, p_rebuild, sizeof p_rebuild, reinterpret_cast<void *>(&on_rebuild),
+                      reinterpret_cast<void **>(&g_rebuild_orig));
+    ok = ok && hook_at("refresh", base + 0x2f76150, p_refresh, sizeof p_refresh, reinterpret_cast<void *>(&on_refresh),
+                       reinterpret_cast<void **>(&g_refresh_orig));
+    ok = ok && hook_at("selected", base + 0x2f79e40, p_selected, sizeof p_selected, reinterpret_cast<void *>(&on_selected),
+                       reinterpret_cast<void **>(&g_selected_orig));
+    if (!ok)
+        swofty::log("[canned] radio: a hook failed - the radio page may not work (hotkeys still do)");
+}
+
+void radio_tick()
+{
+    int i = g_radio_pending.exchange(-1);
+    if (i < 0)
+        return;
+    swofty::log("[canned] radio command %d", i);
+    if (i == 0 || i == 1)
+        safety_car(i == 1);
+    else if (g_sys)
+        i == 2 ? fire() : wing_now();
 }
 
 void worker()
 {
-    if (HMODULE x = LoadLibraryW(L"xinput1_4.dll"))
-        g_xinput = reinterpret_cast<XInputGetStateFn>(reinterpret_cast<void *>(GetProcAddress(x, "XInputGetState")));
     if (!resolve()) {
         swofty::log("[canned] canned-events code not found on this game build - addon inactive");
         return;
@@ -1044,8 +1107,8 @@ void worker()
                 swofty::log("[canned] canned-events system found");
             }
         }
-        menu_tick();
-        if (!g_menu_drawn) {                         // no overlay (official Swofty): the panel can't show, use hotkeys
+        radio_tick();
+        {                                            // hotkeys (the radio menu is the main way)
             static bool down_dnf, down_sc;
             bool ctrl = GetAsyncKeyState(VK_CONTROL) & 0x8000;
             bool dnf = ctrl && (GetAsyncKeyState(VK_F11) & 0x8000), sc = ctrl && (GetAsyncKeyState(VK_F12) & 0x8000);
@@ -1084,11 +1147,13 @@ SWOFTY_ON_LOAD
         bool box = osd::start();
         swofty::log("[canned] on-screen messages: %s", swofty::hud::available() ? "game race notification" : box ? "box on screen" : "not available on this launcher (beeps only)");
     }
-    g_menu_drawn = swofty::overlay::available() && swofty::overlay::on_paint(paint_menu) == swofty::overlay::Result::ok;
-    swofty::log("[canned] Race Control panel %s", g_menu_drawn ? "ready (F8 or hold the pad's View button)"
-                : "not available on this PC (the overlay did not start, for example with frame generation on) - use the hotkeys: Ctrl+F11 DNF, Ctrl+F12 safety car, "
-                  "Ctrl+Shift+F12 VSC");
-    swofty::log("[canned] timing %.*s, target %.*s, full count %s; F8 opens Race Control", (int)timing.get().size(),
+    swofty::assets::lang_set("*", "lng_kizi_sc", "Safety Car");
+    swofty::assets::lang_set("*", "lng_kizi_vsc", "Virtual Safety Car");
+    swofty::assets::lang_set("*", "lng_kizi_dnf", "Retire a Car");
+    swofty::assets::lang_set("*", "lng_kizi_wing", "Break Front Wing");
+    swofty::assets::lang_set("*", "lng_kizi_radio_title", "RACE CONTROL");
+    hook_radio();
+    swofty::log("[canned] timing %.*s, target %.*s, full count %s; radio menu entries + Ctrl+F11 / Ctrl+F12 hotkeys", (int)timing.get().size(),
                 timing.get().data(), (int)target.get().size(), target.get().data(), full_count.get() ? "on" : "off");
     std::thread(worker).detach();
 }
