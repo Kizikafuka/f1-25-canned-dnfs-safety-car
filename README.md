@@ -2,7 +2,7 @@
 
 More AI DNFs and front wing failures, and call the safety car, a DNF or wing damage yourself from the radio menu (or Ctrl+F11 DNF, Ctrl+F12 safety car). Offline. Experimental.
 
-A Swofty Launcher addon for F1 25, by Kizikafuka. Version 0.3.6.
+A Swofty Launcher addon for F1 25, by Kizikafuka. Version 0.3.8.
 
 - Install it from the Swofty Addon Browser.
 - Source: `native/src` (C++), manifest `swofty.json`. Shared headers are in `common/`.

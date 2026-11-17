@@ -911,6 +911,130 @@ void safety_car(bool vsc)
     swofty::log("[canned] %s called%s", vsc ? "VSC" : "safety car", others.c_str());
 }
 
+// --- Race Control panel: a small menu at the top middle of the screen -----------------------------------------------
+// F8 (keyboard) or holding the pad's View button opens / closes it; Up / Down (arrows, d-pad) choose, Enter / A runs,
+// Esc / B closes. The same actions are on the radio page. Drawn with the overlay (the manifest turns it on).
+struct MenuItem {
+    const char *label;
+    const char *hint;
+    void (*run)();
+};
+const MenuItem MENU[] = {
+    {"SAFETY CAR", "DEPLOY NOW", [] { safety_car(false); }},
+    {"VIRTUAL SAFETY CAR", "DEPLOY NOW", [] { safety_car(true); }},
+    {"DNF", "", [] { fire(); }},                 // hint shows the target (random / ahead / behind)
+    {"FRONT WING DAMAGE", "", [] { wing_now(); }},
+    {"CLOSE", "", nullptr},
+};
+constexpr int MENU_N = sizeof MENU / sizeof MENU[0];
+std::atomic<bool> g_menu_open{false};
+std::atomic<int> g_menu_sel{0};
+bool g_menu_drawn;                       // the overlay is available
+
+void paint_menu(SwoftyPaint *p, void *)
+{
+    if (!g_menu_open)
+        return;
+    float w = 0, h = 0;
+    swofty::overlay::size(p, &w, &h);
+    if (w < 100 || h < 100)
+        return;
+    const uint32_t RED = 0xe10600ffu, WHITE = 0xffffffffu, GREY = 0xa0a0a0ffu, DIM = 0x707070ffu;
+    float px = h / 220 > 3 ? h / 220 : 3, px2 = px * 0.62f;
+    float row = 10 * px, pad = 4 * px;
+    float bw = 40 * 6 * px2 + 2 * pad + 24 * px;                 // wide enough for the longest row + its hint
+    float header = 11 * px, foot = 9 * px2 + 3 * px;
+    float bh = header + row * MENU_N + foot + pad;
+    float bx = (w - bw) / 2, by = h * 0.035f;                     // top middle
+    swofty::overlay::rect(p, bx, by, bw, bh, 0x000000dcu);
+    swofty::overlay::rect(p, bx, by, bw, px, RED);                // accent bar on top
+    swofty::overlay::rect(p, bx, by + header - px / 2, bw, px / 2, 0xffffff22u);   // header divider
+    osd::draw_text(p, bx + pad, by + 3 * px, px * 0.8f, WHITE, "RACE CONTROL");
+    int sel = g_menu_sel;
+    std::string_view t = target.get();
+    std::string who = t == "ahead" ? "CAR AHEAD" : t == "behind" ? "CAR BEHIND" : "RANDOM CAR";
+    for (int i = 0; i < MENU_N; i++) {
+        float y = by + header + row * i + px;
+        bool on = i == sel;
+        if (on) {
+            swofty::overlay::rect(p, bx + px, y - px / 2, bw - 2 * px, row - px, 0xffffff26u);
+            swofty::overlay::rect(p, bx + px, y - px / 2, px, row - px, RED);
+        }
+        osd::draw_text(p, bx + pad + 3 * px, y + px / 2, px * 0.8f, on ? WHITE : GREY, MENU[i].label);
+        std::string hint = i == 2 || i == 3 ? who : MENU[i].hint;
+        if (!hint.empty()) {
+            float hw = hint.size() * 6 * px2;
+            osd::draw_text(p, bx + bw - pad - hw, y + 1.4f * px, px2, on ? GREY : DIM, hint);
+        }
+    }
+    osd::draw_text(p, bx + pad, by + bh - foot, px2, DIM, "UP/DOWN CHOOSE   ENTER RUN   ESC CLOSE");
+}
+
+using XInputGetStateFn = DWORD(WINAPI *)(DWORD, void *);
+XInputGetStateFn g_xinput;
+
+uint16_t pad_buttons()
+{
+    struct {
+        DWORD packet;
+        uint16_t buttons;
+        uint8_t lt, rt;
+        int16_t lx, ly, rx, ry;
+    } s{};
+    uint16_t b = 0;
+    for (DWORD i = 0; g_xinput && i < 4; i++)
+        if (g_xinput(i, &s) == ERROR_SUCCESS)
+            b |= s.buttons;
+    return b;
+}
+
+// Called every 50 ms from the worker.
+void menu_tick()
+{
+    enum : uint16_t { UP = 0x1, DOWN = 0x2, VIEW = 0x20, A = 0x1000, B = 0x2000 };
+    static uint16_t last_pad;
+    static bool last_keys[5];
+    static DWORD view_since;
+    uint16_t pad = pad_buttons();
+    auto key = [](int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; };
+    bool keys[5] = {key(VK_F8), key(VK_UP), key(VK_DOWN), key(VK_RETURN), key(VK_ESCAPE)};
+    auto pressed = [&](int k) { return keys[k] && !last_keys[k]; };
+    auto pad_pressed = [&](uint16_t m) { return (pad & m) && !(last_pad & m); };
+    bool toggle = pressed(0);
+    if (pad & VIEW) {                                // hold View for 0.6 s
+        if (!view_since)
+            view_since = GetTickCount();
+        else if (view_since != 1 && GetTickCount() - view_since > 600)
+            toggle = true, view_since = 1;          // once per hold
+    } else {
+        view_since = 0;
+    }
+    if (toggle) {
+        if (!g_menu_drawn) {
+            say("RACE CONTROL PANEL NOT AVAILABLE", "USE THE RADIO MENU OR CTRL+F11 / CTRL+F12");
+        } else {
+            g_menu_open = !g_menu_open;
+            g_menu_sel = 0;
+            Beep(g_menu_open ? 1100 : 700, 60);
+        }
+    } else if (g_menu_open) {
+        int sel = g_menu_sel;
+        if (pressed(1) || pad_pressed(UP))
+            g_menu_sel = (sel + MENU_N - 1) % MENU_N;
+        if (pressed(2) || pad_pressed(DOWN))
+            g_menu_sel = (sel + 1) % MENU_N;
+        if (pressed(4) || pad_pressed(B))
+            g_menu_open = false;
+        if (pressed(3) || pad_pressed(A)) {
+            g_menu_open = false;
+            if (MENU[sel].run)
+                MENU[sel].run();
+        }
+    }
+    memcpy(last_keys, keys, sizeof keys);
+    last_pad = pad;
+}
+
 // --- radio menu: a page of our own, added while the game runs -------------------------------------------------------
 // Same idea as Jonno's Team Orders: no XML is replaced (so Terminal Damage's Retire entry and any other addon's radio
 // entries stay). After the game builds its radio menu (rebuild), we append one page of entries with the game's own
@@ -1095,6 +1219,8 @@ void radio_tick()
 
 void worker()
 {
+    if (HMODULE x = LoadLibraryW(L"xinput1_4.dll"))
+        g_xinput = reinterpret_cast<XInputGetStateFn>(reinterpret_cast<void *>(GetProcAddress(x, "XInputGetState")));
     if (!resolve()) {
         swofty::log("[canned] canned-events code not found on this game build - addon inactive");
         return;
@@ -1107,8 +1233,9 @@ void worker()
                 swofty::log("[canned] canned-events system found");
             }
         }
+        menu_tick();
         radio_tick();
-        {                                            // hotkeys (the radio menu is the main way)
+        if (!g_menu_drawn) {                         // no overlay: the panel can't show, use hotkeys
             static bool down_dnf, down_sc;
             bool ctrl = GetAsyncKeyState(VK_CONTROL) & 0x8000;
             bool dnf = ctrl && (GetAsyncKeyState(VK_F11) & 0x8000), sc = ctrl && (GetAsyncKeyState(VK_F12) & 0x8000);
@@ -1153,7 +1280,9 @@ SWOFTY_ON_LOAD
     swofty::assets::lang_set("*", "lng_kizi_wing", "Break Front Wing");
     swofty::assets::lang_set("*", "lng_kizi_radio_title", "RACE CONTROL");
     hook_radio();
-    swofty::log("[canned] timing %.*s, target %.*s, full count %s; radio menu entries + Ctrl+F11 / Ctrl+F12 hotkeys", (int)timing.get().size(),
+    g_menu_drawn = swofty::overlay::available() && swofty::overlay::on_paint(paint_menu) == swofty::overlay::Result::ok;
+    swofty::log("[canned] Race Control panel %s", g_menu_drawn ? "ready (F8 or hold the pad's View button)" : "not available (overlay did not start) - use the radio menu or the hotkeys");
+    swofty::log("[canned] timing %.*s, target %.*s, full count %s; radio page, F8 panel, Ctrl+F11 / Ctrl+F12 hotkeys", (int)timing.get().size(),
                 timing.get().data(), (int)target.get().size(), target.get().data(), full_count.get() ? "on" : "off");
     std::thread(worker).detach();
 }
