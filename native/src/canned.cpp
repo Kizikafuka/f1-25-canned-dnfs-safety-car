@@ -26,8 +26,21 @@
 #include <thread>
 #include <vector>
 #include <swofty/assets.hpp>
+#include <swofty/events.hpp>
+#include <swofty/mixin.hpp>
 #include "kizi_mem.hpp"
 #include "osd.hpp"
+
+// Swofty's bindings for race control (launcher 1.10): the two condition updates the safety car and the VSC wait on (wrapped below, so
+// other addons' wraps of the same functions chain with ours) and the red flag system's deploy (called).
+namespace swofty::game {
+using Sess_ScCond_HazardDetected_Update_t = void(void *);
+inline constexpr fn<"Sess_ScCond_HazardDetected_Update", Sess_ScCond_HazardDetected_Update_t> Sess_ScCond_HazardDetected_Update{};
+using Sess_ScCond_TriggerVsc_Update_t = void(void *);
+inline constexpr fn<"Sess_ScCond_TriggerVsc_Update", Sess_ScCond_TriggerVsc_Update_t> Sess_ScCond_TriggerVsc_Update{};
+using Sess_RedFlagSystem_Deploy_t = void(void *, bool);
+inline constexpr fn<"Sess_RedFlagSystem_Deploy", Sess_RedFlagSystem_Deploy_t> Sess_RedFlagSystem_Deploy{};
+}
 
 SWOFTY_SETTING(bool, full_count, true);
 SWOFTY_SETTING(std::string_view, timing, "game");
@@ -223,6 +236,7 @@ uintptr_t key_for(const std::vector<Range> &code, const std::vector<Range> &data
 }
 
 uintptr_t g_sc_key;                   // SafetyCarLogicSystem registration key
+uintptr_t g_rf_key;                   // RedFlagSystem registration key
 
 // --- front wing damage -------------------------------------------------------------------------------------------
 // The game keeps every car in a table indexed by vehicle id (the trackers' +0x78). A car's front wing is a
@@ -263,6 +277,7 @@ bool resolve()
     // 1. registration keys
     g_key = key_for(code, data, "CannedEventsSystem");
     g_sc_key = key_for(code, data, "SafetyCarLogicSystem");
+    g_rf_key = key_for(code, data, "RedFlagSystem");
     resolve_wing(code);
     // 2. Failures minimum laps / factor table, and (from the loader's tail) the config field
     uintptr_t faults_ref = 0;
@@ -788,11 +803,13 @@ void watch()
 // Idle_To_Deploy waits on three conditions; between incidents only the first (the deployment-points total) fails.
 // Every frame the condition's update (vtable slot 2: push rbx; mov rdx,[rcx+10h]; mov rax,[rcx+18h] ...) moves each
 // result byte to the "previous" byte, clears it and evaluates again, and the transition is checked right after.
-// So a plain write gets wiped before the check (seen live: up to ~28 s of tries). Instead this condition object gets
-// its own copy of its vtable with slot 2 wrapped: the game's update runs, then, while the hotkey's window is open,
-// the result is set to passed. The game then deploys the safety car through its own logic on the next frame.
-// Idle_To_VSC_Deploy works the same for the virtual safety car. The other conditions (the game's own limits, e.g. how
-// many deployments a race allows) are left alone.
+// So a plain write gets wiped before the check (seen live: up to ~28 s of tries). Instead the update is wrapped with
+// Swofty's bindings (Sess_ScCond_HazardDetected_Update, Sess_ScCond_TriggerVsc_Update): the game's update runs, then,
+// while the hotkey's window is open and it is the condition of Idle_To_Deploy (Idle_To_VSC_Deploy), the result is set
+// to passed. The game then deploys the safety car through its own logic on the next frame. Up to 0.3.8 the condition
+// got a vtable copy after a check of the update's first bytes, which failed ("GAME CODE NOT RECOGNISED") when another
+// addon had wrapped the same function. The other conditions (the game's own limits, e.g. how many deployments a race
+// allows) are left alone.
 std::string read_str(uintptr_t a)
 {
     char b[64] = {};
@@ -837,47 +854,23 @@ uintptr_t sc_system()
     return g_sc_sys;
 }
 
-using Update = void (*)(void *);
 struct Forced {
-    uintptr_t obj;                       // the condition whose update is wrapped
-    Update orig;                         // the game's update
-    std::atomic<DWORD> until{0};         // GetTickCount() until which the result is forced to passed
+    std::atomic<uintptr_t> obj{0};       // the condition of Idle_To_Deploy / Idle_To_VSC_Deploy
+    std::atomic<DWORD> until{0};         // GetTickCount() until which its result is forced to passed
 };
 Forced g_forced[2];                      // 0 = safety car, 1 = virtual safety car
 
-template <int K> void forced_update(void *self)
+// Called by the wraps after the game's own update: while the hotkey's window is open and `self` is our condition, its
+// result bytes (2-byte slots from condition+0x10 to +0x18, the first byte of each = passed) are set to 1.
+void force_passed(int k, void *self)
 {
-    Forced &f = g_forced[K];
-    f.orig(self);
-    if (reinterpret_cast<uintptr_t>(self) != f.obj || int(f.until - GetTickCount()) <= 0)
+    Forced &f = g_forced[k];
+    if (int(f.until.load() - GetTickCount()) <= 0 || reinterpret_cast<uintptr_t>(self) != f.obj.load())
         return;
     auto p = *reinterpret_cast<uint8_t **>(static_cast<uint8_t *>(self) + 0x10),
          e = *reinterpret_cast<uint8_t **>(static_cast<uint8_t *>(self) + 0x18);
     for (; p && p < e; p += 2)
         *p = 1;
-}
-
-// Give `cond` a vtable copy whose slot 2 is forced_update<K>. Returns false if slot 2 is not the update we know.
-bool wrap(int k, uintptr_t cond)
-{
-    static const Update hooks[2] = {forced_update<0>, forced_update<1>};
-    Forced &f = g_forced[k];
-    uintptr_t vt = q(cond);
-    if (f.obj == cond && vt && q(vt + 16) == reinterpret_cast<uintptr_t>(hooks[k]))
-        return true;                                         // already wrapped
-    uintptr_t upd = vt && kizi::in_image(vt) ? q(vt + 16) : 0;
-    static const uint8_t prologue[] = {0x53, 0x48, 0x8B, 0x51, 0x10, 0x48, 0x8B, 0x41, 0x18};
-    uint8_t got[sizeof prologue] = {};
-    if (!upd || !kizi::in_image(upd) || !kizi::read(upd, got, sizeof got) || memcmp(got, prologue, sizeof got))
-        return false;
-    auto copy = new uint64_t[16];                            // kept for the life of the game (the object uses it)
-    if (!kizi::read(vt, copy, 16 * 8))
-        return false;
-    f.orig = reinterpret_cast<Update>(upd);
-    f.obj = cond;
-    copy[2] = reinterpret_cast<uint64_t>(hooks[k]);
-    uint64_t nv = reinterpret_cast<uint64_t>(copy);
-    return kizi::write(cond, &nv, 8);
 }
 
 void safety_car(bool vsc)
@@ -892,9 +885,11 @@ void safety_car(bool vsc)
         Beep(300, 300);
         return;
     }
-    if (!wrap(vsc, cond)) {
-        say(std::string("NO ") + what, "GAME CODE NOT RECOGNISED");
-        swofty::log("[canned] safety car: the condition's update is not the one we know - hotkey inactive");
+    bool bound = vsc ? swofty::game::Sess_ScCond_TriggerVsc_Update.address() : swofty::game::Sess_ScCond_HazardDetected_Update.address();
+    if (!bound) {
+        say(std::string("NO ") + what, "NOT AVAILABLE ON THIS LAUNCHER / GAME BUILD");
+        swofty::log("[canned] safety car: Swofty's binding %s is not available - update the launcher",
+                    vsc ? "Sess_ScCond_TriggerVsc_Update" : "Sess_ScCond_HazardDetected_Update");
         Beep(300, 300);
         return;
     }
@@ -904,11 +899,93 @@ void safety_car(bool vsc)
         kizi::read(q(q(p) + 0x10), r, 2);
         others += r[0] || r[1] ? "" : " (a game limit is not met yet)";
     }
+    g_forced[vsc].obj = cond;
     g_forced[vsc].until = GetTickCount() + 1500;
     say(std::string(what) + " CALLED", others.empty() ? "" : "MAY NOT COME OUT: GAME LIMIT",
         vsc ? "virtual_safety_car" : "safety_car");
     Beep(1200, 120);
     swofty::log("[canned] %s called%s", vsc ? "VSC" : "safety car", others.c_str());
+}
+
+// --- red flag ------------------------------------------------------------------------------------------------------
+// RedFlagSystem (a registered system like SafetyCarLogicSystem) deploys the red flag in Sess_RedFlagSystem_Deploy(system,
+// instant): it returns at once when a red flag is already out (+0x40), sets the red flag timer, posts the red flag message
+// on the game's bus (the race is suspended and restarted by the game's own red flag flow), resets the car states and
+// snapshots the damage. The call is made on the game's frame (frame() below), not from the worker.
+uintptr_t g_rf_sys;
+std::atomic<uintptr_t> g_rf_pending{0};   // a red flag to deploy on the next frame: the system
+
+// A real RedFlagSystem: a heap object (not inside the exe: 0.3.9 took a pointer in the exe's data and crashed in Deploy) whose
+// vtable is Swofty's vt_Sess_RedFlagSystem and whose +0x150 points to readable memory (Deploy reads [[system+0x150]+0x88]).
+bool rf_valid(uintptr_t obj)
+{
+    static const uintptr_t vt = uintptr_t(swofty::api->resolve("vt_Sess_RedFlagSystem"));
+    uint64_t v = 0, p = 0, x = 0;
+    if (!vt || !obj || kizi::in_image(obj) || !kizi::read(obj, &v, 8) || v != vt)
+        return false;
+    return kizi::read(obj + 0x150, &p, 8) && p && !kizi::in_image(p) && kizi::read(p + 0x88, &x, 8);
+}
+
+uintptr_t rf_system()
+{
+    // cached while the heap slot before it still holds the registration key (the system lives right after it)
+    if (rf_valid(g_rf_sys))
+        return g_rf_sys;
+    g_rf_sys = 0;
+    kizi::each_heap_chunk([&](uintptr_t, const uint8_t *buf, size_t n) {
+        auto v = reinterpret_cast<const uint64_t *>(buf);
+        for (size_t i = 0; i + 1 < n / 8; i++) {
+            uintptr_t obj = v[i + 1];
+            if (v[i] == g_rf_key && rf_valid(obj)) {
+                g_rf_sys = obj;
+                return false;
+            }
+        }
+        return true;
+    });
+    return g_rf_sys;
+}
+
+void red_flag()
+{
+    if (!swofty::game::Sess_RedFlagSystem_Deploy.address() || !swofty::api->resolve("vt_Sess_RedFlagSystem")) {
+        say("NO RED FLAG", "NOT AVAILABLE ON THIS LAUNCHER / GAME BUILD");
+        swofty::log("[canned] red flag: Swofty's binding Sess_RedFlagSystem_Deploy is not available - update the launcher");
+        Beep(300, 300);
+        return;
+    }
+    uintptr_t sys = g_rf_key ? rf_system() : 0;
+    if (!sys) {
+        say("NO RED FLAG", "NO RACE OR RED FLAGS OFF?");
+        swofty::log("[canned] red flag: the game's red flag system was not found (key %s)", g_rf_key ? "found" : "NOT found");
+        Beep(300, 300);
+        return;
+    }
+    uint8_t out = 0;
+    kizi::read(sys + 0x40, &out, 1);
+    if (out) {
+        say("RED FLAG ALREADY OUT");
+        return;
+    }
+    g_rf_pending = sys;
+    say("RED FLAG", "THE RACE IS SUSPENDED", "red");
+    Beep(1200, 120);
+    swofty::log("[canned] red flag called (system %p)", reinterpret_cast<void *>(sys));
+}
+
+// the game's frame: a pending red flag is deployed here (the game's own thread)
+void frame(double, void *)
+{
+    if (uintptr_t sys = g_rf_pending.exchange(0)) {
+        if (!rf_valid(sys)) {
+            swofty::log("[canned] red flag: the red flag system is not valid any more, nothing called");
+            return;
+        }
+        swofty::game::Sess_RedFlagSystem_Deploy(reinterpret_cast<void *>(sys), false);
+        uint8_t out = 0;
+        kizi::read(sys + 0x40, &out, 1);
+        swofty::log("[canned] red flag: Sess_RedFlagSystem_Deploy done, red flag %s", out ? "out" : "NOT out (the game refused it)");
+    }
 }
 
 // --- Race Control panel: a small menu at the top middle of the screen -----------------------------------------------
@@ -922,6 +999,7 @@ struct MenuItem {
 const MenuItem MENU[] = {
     {"SAFETY CAR", "DEPLOY NOW", [] { safety_car(false); }},
     {"VIRTUAL SAFETY CAR", "DEPLOY NOW", [] { safety_car(true); }},
+    {"RED FLAG", "SUSPEND THE RACE", [] { red_flag(); }},
     {"DNF", "", [] { fire(); }},                 // hint shows the target (random / ahead / behind)
     {"FRONT WING DAMAGE", "", [] { wing_now(); }},
     {"CLOSE", "", nullptr},
@@ -961,7 +1039,7 @@ void paint_menu(SwoftyPaint *p, void *)
             swofty::overlay::rect(p, bx + px, y - px / 2, px, row - px, RED);
         }
         osd::draw_text(p, bx + pad + 3 * px, y + px / 2, px * 0.8f, on ? WHITE : GREY, MENU[i].label);
-        std::string hint = i == 2 || i == 3 ? who : MENU[i].hint;
+        std::string hint = i == 3 || i == 4 ? who : MENU[i].hint;   // DNF and front wing: the target
         if (!hint.empty()) {
             float hw = hint.size() * 6 * px2;
             osd::draw_text(p, bx + bw - pad - hw, y + 1.4f * px, px2, on ? GREY : DIM, hint);
@@ -1241,8 +1319,12 @@ void worker()
             bool dnf = ctrl && (GetAsyncKeyState(VK_F11) & 0x8000), sc = ctrl && (GetAsyncKeyState(VK_F12) & 0x8000);
             if (dnf && !down_dnf && g_sys)
                 fire();
-            if (sc && !down_sc)
-                safety_car(GetAsyncKeyState(VK_SHIFT) & 0x8000);
+            if (sc && !down_sc) {
+                if (GetAsyncKeyState(VK_MENU) & 0x8000)
+                    red_flag();                      // Ctrl+Alt+F12
+                else
+                    safety_car(GetAsyncKeyState(VK_SHIFT) & 0x8000);
+            }
             down_dnf = dnf, down_sc = sc;
         }
         if (!g_sys)
@@ -1255,6 +1337,19 @@ void worker()
 }
 
 }  // namespace
+
+// The safety car / VSC: the game's own condition update, then our result while the hotkey's window is open (see force_passed).
+SWOFTY_WRAP(Sess_ScCond_HazardDetected_Update, void, void *self)
+{
+    orig(self);
+    force_passed(0, self);
+}
+
+SWOFTY_WRAP(Sess_ScCond_TriggerVsc_Update, void, void *self)
+{
+    orig(self);
+    force_passed(1, self);
+}
 
 SWOFTY_ON_CHANGE(full_count, bool)
 {
@@ -1284,6 +1379,12 @@ SWOFTY_ON_LOAD
     swofty::log("[canned] Race Control panel %s", g_menu_drawn ? "ready (F8 or hold the pad's View button)" : "not available (overlay did not start) - use the radio menu or the hotkeys");
     swofty::log("[canned] timing %.*s, target %.*s, full count %s; radio page, F8 panel, Ctrl+F11 / Ctrl+F12 hotkeys", (int)timing.get().size(),
                 timing.get().data(), (int)target.get().size(), target.get().data(), full_count.get() ? "on" : "off");
+    if (swofty::events::on_frame(frame) != swofty::events::Result::ok)
+        swofty::log("[canned] frame callback not available: the red flag can't be deployed");
+    swofty::log("[canned] race control bindings: safety car %s, VSC %s, red flag %s (red flag system key %s)",
+                swofty::game::Sess_ScCond_HazardDetected_Update.address() ? "ok" : "MISSING",
+                swofty::game::Sess_ScCond_TriggerVsc_Update.address() ? "ok" : "MISSING",
+                swofty::game::Sess_RedFlagSystem_Deploy.address() ? "ok" : "MISSING", g_rf_key ? "found" : "not found yet");
     std::thread(worker).detach();
 }
 

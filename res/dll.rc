@@ -1,7 +1,7 @@
 #include <windows.h>
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,3,6,0
-PRODUCTVERSION 0,3,6,0
+FILEVERSION 0,3,10,0
+PRODUCTVERSION 0,3,10,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_DLL
 BEGIN
@@ -11,12 +11,12 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Kizi (open source, MIT)"
       VALUE "FileDescription", "Canned DNFs + Safety Car, in-game part (kizi.canned Swofty addon)"
-      VALUE "FileVersion", "0.3.6"
+      VALUE "FileVersion", "0.3.10"
       VALUE "InternalName", "kizi.canned"
       VALUE "LegalCopyright", "MIT licence."
       VALUE "OriginalFilename", "kizi_canned.dll"
       VALUE "ProductName", "Canned DNFs + Safety Car for F1 25 (Swofty addon)"
-      VALUE "ProductVersion", "0.3.6"
+      VALUE "ProductVersion", "0.3.10"
     END
   END
   BLOCK "VarFileInfo"

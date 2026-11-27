@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "kizi.canned",
   "name": "Canned DNFs + Safety Car",
-  "version": "0.3.8",
+  "version": "0.3.10",
   "author": "Kizi",
   "description": "More AI DNFs and front wing failures, and call the safety car, a DNF or wing damage yourself from the radio menu (or Ctrl+F11 DNF, Ctrl+F12 safety car). Offline. Experimental.",
   "license": "MIT",
@@ -18,8 +18,10 @@
   ],
   "compat": {
     "game": "f1_25",
-    "launcher": ">=1.8.36",
-    "platforms": ["steam"]
+    "launcher": ">=1.10.18",
+    "platforms": [
+      "steam"
+    ]
   },
   "requires": [
     {
